@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhruv Joshi | Immersive 3D Portfolio</title>
+    <meta name="description" content="Futuristic 3D portfolio of Dhruv Joshi, a motivated BCA student and aspiring software developer.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Three.js and GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <!-- Audio Elements -->
+    <audio id="ambient-audio" loop>
+        <source src="https://assets.codepen.io/254427/ambient-sci-fi.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="typing-audio">
+        <source src="https://assets.codepen.io/254427/keyboard.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Entry Screen -->
+    <div id="entry-screen">
+        <h1 class="glow-text">DHRUV JOSHI</h1>
+        <p>INITIALIZING DATA ENVIRONMENT</p>
+        <button id="enter-btn">ENTER SYSTEM</button>
+    </div>
+
+    <!-- 3D Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- UI Overlay (Fixed) -->
+    <div class="ui-overlay">
+        <div class="progress-bar-container">
+            <div id="progress-bar"></div>
+        </div>
+        <div class="scroll-prompt">
+            <div class="mouse-icon"></div>
+            <span>SCROLL TO NAVIGATE</span>
+        </div>
+    </div>
+
+    <!-- 3D DOM Environment -->
+    <main id="universe">
+        <div id="camera">
+            
+            <!-- SECTION 1: HERO Monolith -->
+            <section class="sec-hero" id="section-1" style="transform: translateZ(0px);">
+                <div class="monolith">
+                    <h1 class="hero-name">DHRUV JOSHI</h1>
+                    <h2 class="hero-title">Student | Aspiring Software Developer</h2>
+                    
+                    <div class="data-screen">
+                        <div class="hologram-scanline"></div>
+                        <p class="typewriter-text" data-text="A motivated and quick-learning BCA student passionate about technology, looking for an entry-level position in software or web development. Eager to apply academic knowledge in C, C++, and DSA to real-world challenges, and committed to developing new skills in a dynamic professional environment. Possesses a strong foundation in core programming concepts and basic web technologies."></p>
+                    </div>
+                </div>
+                <!-- Contact orbs shifted to the final layer only per user request -->
+            </section>
+
+            <!-- SECTION 2: EDUCATIONAL JOURNEY (Data Cubes) -->
+            <section class="sec-edu" id="section-2" style="transform: translateZ(-3000px);">
+                <h2 class="section-title">EDUCATIONAL JOURNEY</h2>
+                <div class="edu-cards-container">
+                    <!-- Cube 1 (BCA) card -->
+                    <div class="edu-card interactive-plaque" data-cert="bca">
+                        <div class="card-icon">🏛️</div>
+                        <h3>BCA</h3>
+                        <p class="year">2024 - Present</p>
+                        <span class="click-hint">Click Here to View Details</span>
+                    </div>
+                    
+                    <!-- Cube 2 (12th) card -->
+                    <div class="edu-card interactive-plaque" data-cert="twelfth">
+                        <div class="card-icon">🏫</div>
+                        <h3>Class 12th (CBSE)</h3>
+                        <p class="year">2023 - 2024</p>
+                        <span class="click-hint">Click Here to View Details</span>
+                    </div>
+
+                    <!-- Cube 3 (10th) card -->
+                    <div class="edu-card interactive-plaque" data-cert="tenth">
+                        <div class="card-icon">🏫</div>
+                        <h3>Class 10th (CBSE)</h3>
+                        <p class="year">2021 - 2022</p>
+                        <span class="click-hint">Click Here to View Details</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: CERTIFICATIONS SHOWCASE -->
+            <section class="sec-certs" id="section-3" style="transform: translateZ(-6000px);">
+                <h2 class="section-title center">CERTIFICATIONS SHOWCASE</h2>
+                <div class="certs-container">
+                    
+                    <!-- Display 1: Deloitte -->
+                    <div class="cert-plaque crystal-plaque interactive-plaque" data-cert="deloitte">
+                        <img src="Deloitte.jpg.jpeg" alt="Deloitte Background" class="cert-bg">
+                        <div class="plaque-content">
+                            <div class="brand">
+                                <span class="deloitte-logo">Deloitte.</span>
+                            </div>
+                            <h3 class="cert-recipient">Dhruv Joshi</h3>
+                            <p class="cert-title">Data Analytics Job Simulation</p>
+                            <p class="cert-desc">Certificate of Completion</p>
+                            <p class="cert-date">September 27th, 2025</p>
+                            <div class="cert-footer">
+                                <div class="signature">
+                                    <span class="holo-sig">Tina McCreery</span>
+                                </div>
+                                <div class="verif-codes">VERIFICATION // 8E39DA - 2F1B</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Display 2: IBM SkillsBuild -->
+                    <div class="cert-plaque medal-plaque interactive-plaque" data-cert="ibm">
+                        <img src="Cybersecurity.png" alt="IBM Background" class="cert-bg">
+                        <div class="plaque-content">
+                            <div class="medal-icon">🥇</div>
+                            <p class="cert-text-small">This certificate is presented to</p>
+                            <h3 class="cert-recipient gold-glow">Dhruv Joshi</h3>
+                            <p class="cert-text-small">for the completion of</p>
+                            <p class="cert-title main-gold">Cybersecurity Fundamentals Guided Learning with Capstone | 3Q September2025</p>
+                            <p class="cert-text-small">(PLAN-3FF96D9FF41A)</p>
+                            <p class="cert-text-small">According to the Your Learning Builder - Plans system of record.</p>
+                            <div class="cert-brand">IBM SkillsBuild</div>
+                            <div class="cert-stamp">Completion date: 30 Sep 2025 (GMT)</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: TECHNICAL SKILLS CLUSTER -->
+            <section class="sec-skills" id="section-4" style="transform: translateZ(-9000px);">
+                <h2 class="section-title">TECHNICAL SKILLS</h2>
+                <div class="particle-swarm-container" id="skills-cloud">
+                    <!-- Filled by JS -->
+                    <div class="core-grid"></div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: ACHIEVEMENTS & INTERESTS WORKSTATION -->
+            <section class="sec-achievements" id="section-5" style="transform: translateZ(-12000px);">
+                <div class="workstation">
+                    <div class="platform-base"></div>
+                    <div class="console">
+                        <div class="hologram-emitter">
+                            <div class="hologram-beam"></div>
+                            <div class="holo-content panel-glass">
+                                <h3>ACHIEVEMENTS & INTERESTS</h3>
+                                <ul class="scrolling-stream">
+                                    <li>Currently maintaining a good academic record with an SGPA of 7.25.</li>
+                                    <li>Passionate about learning new technologies and programming concepts.</li>
+                                    <li><span class="yt-icon">▶</span> Actively involved in creative content creation and storytelling on YouTube, which has honed my video editing and digital content strategy skills.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 6: CAREER GOAL & FINAL PORTAL -->
+            <section class="sec-gateway" id="section-6" style="transform: translateZ(-15000px);">
+                <div class="gateway">
+                    <h1 class="portal-title">CAREER GOAL</h1>
+                    <div class="portal-field">
+                        <p class="portal-text">Seeking an internship or a full-time role in software development, web development, or IT, where I can apply my programming knowledge, learn industry best practices, and contribute to meaningful projects while growing professionally.</p>
+                    </div>
+                    
+                    <div class="final-contact-cluster">
+                        <div class="orb mini"><span>Pali, RAJ</span></div>
+                        <div class="orb mini"><span>7877321795</span></div>
+                        <div class="orb mini"><span>joshidhruv951@gmail.com</span></div>
+                        <a href="https://www.linkedin.com/in/dhruv-joshi-063555316" target="_blank" class="orb mini interactive">
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 7: THANK YOU -->
+            <section class="sec-thankyou" id="section-7" style="transform: translateZ(-18000px);">
+                <div class="thank-you-wrapper">
+                    <div class="thank-you-glitch">
+                        <h1 class="thank-you-title">THANK YOU</h1>
+                    </div>
+                    <p class="thank-you-subtitle">FOR EXPLORING MY PORTFOLIO</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Certificate Modal (Hidden by default, used for 3D projection) -->
+    <div id="cert-modal" class="hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-projection">
+            <button id="close-modal">✕</button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
